@@ -1,0 +1,25 @@
+{
+  "name": "castagent-landing",
+  "version": "1.0.0",
+  "description": "CastAgent ($AGNT) - Cyberpunk meme token landing page",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "serve": "npx serve .",
+    "dev": "npx live-server",
+    "deploy:vercel": "vercel --prod",
+    "deploy:netlify": "netlify deploy --prod --dir=.",
+    "open": "open index.html"
+  },
+  "keywords": [
+    "castagent",
+    "crypto",
+    "meme-token",
+    "landing-page",
+    "base",
+    "web3"
+  ],
+  "author": "CastAgent Team",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}

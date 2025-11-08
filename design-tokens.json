@@ -1,0 +1,376 @@
+{
+  "meta": {
+    "project": "CastAgent ($AGNT)",
+    "version": "1.0.0",
+    "description": "Design tokens for cyberpunk meme landing page",
+    "format": "Style Dictionary compatible"
+  },
+  "color": {
+    "base": {
+      "bg": {
+        "value": "#0A0F25",
+        "type": "color",
+        "description": "Primary background (dark navy)"
+      },
+      "card": {
+        "value": "#0F182D",
+        "type": "color",
+        "description": "Card background"
+      },
+      "line": {
+        "value": "#1B2440",
+        "type": "color",
+        "description": "Borders and dividers"
+      },
+      "fg": {
+        "value": "#E6EDF3",
+        "type": "color",
+        "description": "Foreground text"
+      }
+    },
+    "accent": {
+      "cyan": {
+        "value": "#00D5FF",
+        "type": "color",
+        "description": "Primary accent (neon cyan)",
+        "rgb": "rgb(0, 213, 255)"
+      },
+      "violet": {
+        "value": "#7A00FF",
+        "type": "color",
+        "description": "Secondary accent (neon violet)",
+        "rgb": "rgb(122, 0, 255)"
+      },
+      "pink": {
+        "value": "#FF0080",
+        "type": "color",
+        "description": "Tertiary accent (neon pink)",
+        "rgb": "rgb(255, 0, 128)"
+      },
+      "gold": {
+        "value": "#FFD23F",
+        "type": "color",
+        "description": "Highlight accent (gold)",
+        "rgb": "rgb(255, 210, 63)"
+      }
+    },
+    "gradient": {
+      "brand": {
+        "value": "linear-gradient(90deg, #00D5FF 0%, #7A00FF 50%, #FF0080 100%)",
+        "type": "gradient",
+        "stops": [
+          {"color": "#00D5FF", "position": "0%"},
+          {"color": "#7A00FF", "position": "50%"},
+          {"color": "#FF0080", "position": "100%"}
+        ]
+      },
+      "brandVertical": {
+        "value": "linear-gradient(180deg, #00D5FF 0%, #7A00FF 50%, #FF0080 100%)",
+        "type": "gradient"
+      }
+    }
+  },
+  "spacing": {
+    "1": {
+      "value": "8px",
+      "type": "dimension",
+      "pixel": 8
+    },
+    "2": {
+      "value": "16px",
+      "type": "dimension",
+      "pixel": 16
+    },
+    "3": {
+      "value": "24px",
+      "type": "dimension",
+      "pixel": 24
+    },
+    "4": {
+      "value": "32px",
+      "type": "dimension",
+      "pixel": 32
+    },
+    "5": {
+      "value": "48px",
+      "type": "dimension",
+      "pixel": 48
+    },
+    "6": {
+      "value": "64px",
+      "type": "dimension",
+      "pixel": 64
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "primary": {
+        "value": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        "type": "fontFamily"
+      },
+      "mono": {
+        "value": "'Monaco', 'Courier New', monospace",
+        "type": "fontFamily"
+      }
+    },
+    "fontSize": {
+      "xs": {
+        "value": "12px",
+        "type": "dimension"
+      },
+      "sm": {
+        "value": "14px",
+        "type": "dimension"
+      },
+      "base": {
+        "value": "16px",
+        "type": "dimension"
+      },
+      "lg": {
+        "value": "18px",
+        "type": "dimension"
+      },
+      "xl": {
+        "value": "20px",
+        "type": "dimension"
+      },
+      "2xl": {
+        "value": "24px",
+        "type": "dimension"
+      },
+      "3xl": {
+        "value": "28px",
+        "type": "dimension"
+      },
+      "4xl": {
+        "value": "36px",
+        "type": "dimension"
+      },
+      "5xl": {
+        "value": "42px",
+        "type": "dimension"
+      },
+      "6xl": {
+        "value": "64px",
+        "type": "dimension"
+      }
+    },
+    "fontWeight": {
+      "regular": {
+        "value": "400",
+        "type": "number"
+      },
+      "medium": {
+        "value": "500",
+        "type": "number"
+      },
+      "semibold": {
+        "value": "600",
+        "type": "number"
+      },
+      "bold": {
+        "value": "700",
+        "type": "number"
+      },
+      "extrabold": {
+        "value": "800",
+        "type": "number"
+      }
+    },
+    "lineHeight": {
+      "tight": {
+        "value": "1.2",
+        "type": "number"
+      },
+      "normal": {
+        "value": "1.6",
+        "type": "number"
+      },
+      "relaxed": {
+        "value": "1.7",
+        "type": "number"
+      }
+    },
+    "letterSpacing": {
+      "tight": {
+        "value": "-0.02em",
+        "type": "dimension"
+      },
+      "normal": {
+        "value": "0",
+        "type": "dimension"
+      },
+      "wide": {
+        "value": "0.05em",
+        "type": "dimension"
+      }
+    }
+  },
+  "borderRadius": {
+    "sm": {
+      "value": "4px",
+      "type": "dimension"
+    },
+    "base": {
+      "value": "8px",
+      "type": "dimension"
+    },
+    "lg": {
+      "value": "12px",
+      "type": "dimension"
+    },
+    "full": {
+      "value": "9999px",
+      "type": "dimension",
+      "description": "Pill shape"
+    }
+  },
+  "borderWidth": {
+    "thin": {
+      "value": "1px",
+      "type": "dimension"
+    },
+    "base": {
+      "value": "2px",
+      "type": "dimension"
+    },
+    "thick": {
+      "value": "3px",
+      "type": "dimension"
+    }
+  },
+  "shadow": {
+    "sm": {
+      "value": "0 2px 8px rgba(0, 0, 0, 0.3)",
+      "type": "shadow"
+    },
+    "md": {
+      "value": "0 4px 16px rgba(0, 0, 0, 0.4)",
+      "type": "shadow"
+    },
+    "glow": {
+      "cyan": {
+        "value": "0 0 20px rgba(0, 213, 255, 0.6), 0 0 40px rgba(0, 213, 255, 0.3)",
+        "type": "shadow",
+        "description": "Neon cyan glow effect"
+      },
+      "violet": {
+        "value": "0 0 20px rgba(122, 0, 255, 0.6), 0 0 40px rgba(122, 0, 255, 0.3)",
+        "type": "shadow",
+        "description": "Neon violet glow effect"
+      },
+      "pink": {
+        "value": "0 0 20px rgba(255, 0, 128, 0.6), 0 0 40px rgba(255, 0, 128, 0.3)",
+        "type": "shadow",
+        "description": "Neon pink glow effect"
+      },
+      "brand": {
+        "value": "0 0 30px rgba(0, 213, 255, 0.4), 0 0 60px rgba(122, 0, 255, 0.3), 0 0 90px rgba(255, 0, 128, 0.2)",
+        "type": "shadow",
+        "description": "Multi-color brand glow"
+      }
+    }
+  },
+  "grid": {
+    "columns": {
+      "value": "12",
+      "type": "number"
+    },
+    "containerWidth": {
+      "value": "1140px",
+      "type": "dimension"
+    },
+    "gutter": {
+      "value": "24px",
+      "type": "dimension"
+    }
+  },
+  "breakpoints": {
+    "mobile": {
+      "value": "390px",
+      "type": "dimension",
+      "max": "767px"
+    },
+    "tablet": {
+      "value": "768px",
+      "type": "dimension",
+      "max": "1199px"
+    },
+    "desktop": {
+      "value": "1200px",
+      "type": "dimension",
+      "max": "1440px"
+    },
+    "wide": {
+      "value": "1441px",
+      "type": "dimension"
+    }
+  },
+  "animation": {
+    "duration": {
+      "fast": {
+        "value": "150ms",
+        "type": "duration"
+      },
+      "base": {
+        "value": "300ms",
+        "type": "duration"
+      },
+      "slow": {
+        "value": "500ms",
+        "type": "duration"
+      }
+    },
+    "easing": {
+      "ease": {
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "type": "cubicBezier",
+        "description": "Standard easing"
+      },
+      "easeIn": {
+        "value": "cubic-bezier(0.4, 0, 1, 1)",
+        "type": "cubicBezier"
+      },
+      "easeOut": {
+        "value": "cubic-bezier(0, 0, 0.2, 1)",
+        "type": "cubicBezier"
+      }
+    }
+  },
+  "components": {
+    "button": {
+      "primary": {
+        "background": "gradient.brand",
+        "color": "#FFFFFF",
+        "padding": "16px 32px",
+        "borderRadius": "borderRadius.base",
+        "fontWeight": "fontWeight.semibold",
+        "fontSize": "fontSize.base"
+      },
+      "secondary": {
+        "background": "transparent",
+        "color": "accent.cyan",
+        "border": "2px solid accent.violet",
+        "padding": "16px 32px",
+        "borderRadius": "borderRadius.base",
+        "fontWeight": "fontWeight.semibold",
+        "fontSize": "fontSize.base"
+      }
+    },
+    "card": {
+      "base": {
+        "background": "color.base.card",
+        "border": "1px solid color.base.line",
+        "borderRadius": "borderRadius.lg",
+        "padding": "spacing.4"
+      },
+      "neon": {
+        "background": "color.base.card",
+        "border": "2px solid color.accent.violet",
+        "borderRadius": "borderRadius.lg",
+        "padding": "spacing.4",
+        "boxShadow": "shadow.glow.violet"
+      }
+    }
+  }
+}

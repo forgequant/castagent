@@ -1,0 +1,47 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="foxGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E90FF;stop-opacity:1" />
+      <stop offset="35%" style="stop-color:#6B5FED;stop-opacity:1" />
+      <stop offset="65%" style="stop-color:#B73BCF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF1493;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="circleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E90FF;stop-opacity:1" />
+      <stop offset="25%" style="stop-color:#5B7EFF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8B5FED;stop-opacity:1" />
+      <stop offset="75%" style="stop-color:#C73BCF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF1493;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Circle border (no fill = transparent) -->
+  <circle cx="200" cy="200" r="185" fill="none" stroke="url(#circleGradient)" stroke-width="6"/>
+
+  <!-- Fox head -->
+  <g transform="translate(200, 220)">
+    <!-- Left ear -->
+    <path d="M-80,-110 L-60,-72 L-120,-72 Z" fill="url(#foxGradient)"/>
+
+    <!-- Right ear -->
+    <path d="M80,-110 L120,-72 L60,-72 Z" fill="url(#foxGradient)"/>
+
+    <!-- Upper head -->
+    <path d="M-96,-64 L-72,-40 L-48,-24 L0,-16 L48,-24 L72,-40 L96,-64 L72,-80 L48,-88 L0,-92 L-48,-88 L-72,-80 Z" fill="url(#foxGradient)"/>
+
+    <!-- Mid head -->
+    <path d="M-80,-32 L-88,8 L-64,32 L-32,44 L0,48 L32,44 L64,32 L88,8 L80,-32 L64,-40 L32,-48 L0,-50 L-32,-48 L-64,-40 Z" fill="url(#foxGradient)"/>
+
+    <!-- Lower snout -->
+    <path d="M-48,40 L-32,72 L-16,88 L0,92 L16,88 L32,72 L48,40 L24,48 L0,52 L-24,48 Z" fill="url(#foxGradient)"/>
+
+    <!-- Left eye -->
+    <path d="M-60,-24 L-40,-32 L-32,-8 L-52,-4 Z" fill="#000000"/>
+
+    <!-- Right eye -->
+    <path d="M60,-24 L40,-32 L32,-8 L52,-4 Z" fill="#000000"/>
+
+    <!-- Nose -->
+    <path d="M-6,84 L0,90 L6,84 L0,80 Z" fill="#000000"/>
+  </g>
+</svg>

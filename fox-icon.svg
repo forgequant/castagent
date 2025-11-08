@@ -1,0 +1,52 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="foxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E90FF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8B5FED;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF1493;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E90FF;stop-opacity:1" />
+      <stop offset="33%" style="stop-color:#5B7EFF;stop-opacity:1" />
+      <stop offset="66%" style="stop-color:#C73BCF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF1493;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Circle border -->
+  <circle cx="256" cy="256" r="238" fill="none" stroke="url(#circleGrad)" stroke-width="8"/>
+
+  <!-- Fox head - single unified shape -->
+  <g transform="translate(256, 256)">
+    <!-- Main fox silhouette -->
+    <path d="
+      M -90,-120 
+      L -60,-40
+      L -120,-20
+      L -100,0
+      L -80,60
+      L -50,120
+      L -20,140
+      L 0,145
+      L 20,140
+      L 50,120
+      L 80,60
+      L 100,0
+      L 120,-20
+      L 60,-40
+      L 90,-120
+      L 60,-80
+      L 30,-50
+      L 0,-40
+      L -30,-50
+      L -60,-80
+      Z" 
+      fill="url(#foxGrad)" />
+    
+    <!-- Left eye -->
+    <path d="M -65,-10 L -45,-20 L -35,5 L -55,10 Z" fill="#0A0F25"/>
+    
+    <!-- Right eye -->
+    <path d="M 65,-10 L 45,-20 L 35,5 L 55,10 Z" fill="#0A0F25"/>
+  </g>
+</svg>

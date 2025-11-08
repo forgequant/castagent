@@ -1,0 +1,48 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="foxGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E90FF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8B5FED;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF1493;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="circleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E90FF;stop-opacity:1" />
+      <stop offset="33%" style="stop-color:#5B7EFF;stop-opacity:1" />
+      <stop offset="66%" style="stop-color:#C73BCF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF1493;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Circle border -->
+  <circle cx="256" cy="256" r="238" fill="none" stroke="url(#circleGradient)" stroke-width="8"/>
+
+  <!-- Single fox head shape with gradient -->
+  <path d="M 256 140
+           L 310 240
+           L 730 250
+           L 360 300
+           L 400 320
+           L 420 360
+           L 380 470
+           L 340 520
+           L 310 560
+           L 280 580
+           L 256 590
+           L 232 580
+           L 202 560
+           L 172 520
+           L 132 470
+           L 92 360
+           L 112 320
+           L 152 300
+           L 182 250
+           L 202 240
+           Z" 
+        fill="url(#foxGradient)" />
+  
+  <!-- Left eye -->
+  <path d="M 190 350 L 220 330 L 235 365 L 205 375 Z" fill="#0A0F25"/>
+  
+  <!-- Right eye -->
+  <path d="M 322 350 L 292 330 L 277 365 L 307 375 Z" fill="#0A0F25"/>
+</svg>

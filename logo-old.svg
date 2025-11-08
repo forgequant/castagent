@@ -1,0 +1,54 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="foxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E90FF;stop-opacity:1" />
+      <stop offset="35%" style="stop-color:#6B5FED;stop-opacity:1" />
+      <stop offset="65%" style="stop-color:#B73BCF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF1493;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E90FF;stop-opacity:1" />
+      <stop offset="25%" style="stop-color:#5B7EFF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8B5FED;stop-opacity:1" />
+      <stop offset="75%" style="stop-color:#C73BCF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF1493;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="238" fill="none" stroke="url(#circleGrad)" stroke-width="8" filter="url(#glow)"/>
+
+  <!-- Fox head - matching the reference image -->
+  <g transform="translate(256, 280)">
+    <!-- Left ear (triangular) -->
+    <path d="M-100,-140 L-75,-90 L-150,-90 Z" fill="url(#foxGrad)"/>
+
+    <!-- Right ear (triangular) -->
+    <path d="M100,-140 L150,-90 L75,-90 Z" fill="url(#foxGrad)"/>
+
+    <!-- Upper head / forehead -->
+    <path d="M-120,-80 L-90,-50 L-60,-30 L0,-20 L60,-30 L90,-50 L120,-80 L90,-100 L60,-110 L0,-115 L-60,-110 L-90,-100 Z" fill="url(#foxGrad)"/>
+
+    <!-- Mid head / cheeks -->
+    <path d="M-100,-40 L-110,10 L-80,40 L-40,55 L0,60 L40,55 L80,40 L110,10 L100,-40 L80,-50 L40,-60 L0,-62 L-40,-60 L-80,-50 Z" fill="url(#foxGrad)"/>
+
+    <!-- Lower snout/jaw -->
+    <path d="M-60,50 L-40,90 L-20,110 L0,115 L20,110 L40,90 L60,50 L30,60 L0,65 L-30,60 Z" fill="url(#foxGrad)"/>
+
+    <!-- Left eye (angular slit) -->
+    <path d="M-75,-30 L-50,-40 L-40,-10 L-65,-5 Z" fill="#0C1118"/>
+
+    <!-- Right eye (angular slit) -->
+    <path d="M75,-30 L50,-40 L40,-10 L65,-5 Z" fill="#0C1118"/>
+
+    <!-- Nose/mouth accent -->
+    <path d="M-8,105 L0,112 L8,105 L0,100 Z" fill="#0C1118"/>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E90FF;stop-opacity:1" />
+      <stop offset="35%" style="stop-color:#6B5FED;stop-opacity:1" />
+      <stop offset="65%" style="stop-color:#B73BCF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF1493;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E90FF;stop-opacity:1" />
+      <stop offset="25%" style="stop-color:#5B7EFF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8B5FED;stop-opacity:1" />
+      <stop offset="75%" style="stop-color:#C73BCF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF1493;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Dark background for contrast -->
+  <rect width="128" height="128" fill="#0C1118" rx="24"/>
+
+  <!-- Border circle -->
+  <circle cx="64" cy="64" r="55" fill="none" stroke="url(#circleGrad)" stroke-width="3"/>
+
+  <!-- Fox for favicon -->
+  <g transform="translate(64, 70)">
+    <!-- Left ear -->
+    <path d="M-25,-35 L-19,-22 L-38,-22 Z" fill="url(#grad)"/>
+
+    <!-- Right ear -->
+    <path d="M25,-35 L38,-22 L19,-22 Z" fill="url(#grad)"/>
+
+    <!-- Upper head -->
+    <path d="M-30,-20 L-22,-12 L-15,-8 L0,-5 L15,-8 L22,-12 L30,-20 L22,-25 L15,-28 L0,-29 L-15,-28 L-22,-25 Z" fill="url(#grad)"/>
+
+    <!-- Mid head -->
+    <path d="M-25,-10 L-28,2 L-20,10 L-10,14 L0,15 L10,14 L20,10 L28,2 L25,-10 L20,-12 L10,-15 L0,-15.5 L-10,-15 L-20,-12 Z" fill="url(#grad)"/>
+
+    <!-- Lower snout -->
+    <path d="M-15,12 L-10,22 L-5,28 L0,29 L5,28 L10,22 L15,12 L7,15 L0,16 L-7,15 Z" fill="url(#grad)"/>
+
+    <!-- Eyes -->
+    <path d="M-19,-8 L-12,-10 L-10,-2 L-16,-1 Z" fill="#0C1118"/>
+    <path d="M19,-8 L12,-10 L10,-2 L16,-1 Z" fill="#0C1118"/>
+
+    <!-- Nose -->
+    <path d="M-2,26 L0,28 L2,26 L0,25 Z" fill="#0C1118"/>
+  </g>
+</svg>

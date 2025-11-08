@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CastAgent ($AGNT) - AI Content Coin. Meme Quests. Buyback+Burn</title>
+    <meta name="description" content="Weekly 80% LP fees → buyback+burn + meme airdrops. LP locked. Fair launch via Clanker.">
+    <meta property="og:title" content="CastAgent ($AGNT) - AI Content Coin">
+    <meta property="og:description" content="Meme quests with weekly buyback+burn. Join the experiment on Base.">
+    <meta property="og:image" content="og-image.png">
+    <link rel="icon" type="image/png" href="image.png">
+    <link rel="apple-touch-icon" href="image.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0A0F25">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="image.png" alt="CastAgent Logo" class="logo-icon" />
+                </div>
+                
+                <div class="header-actions">
+                    <div class="contract-block">
+                        <span class="contract-label">Contract:</span>
+                        <code class="contract-address" id="contractAddress">0x...abcd</code>
+                        <button class="btn-icon" id="copyContract" aria-label="Copy contract">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                        <button class="btn-icon" id="addWallet" aria-label="Add to wallet">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                                <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                                <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title glitch" data-text="MEME. EARN. BURN. 🔥">
+                        MEME. EARN. BURN. 🔥
+                    </h1>
+                    <p class="hero-lead">
+                        Post memes on Farcaster. Get $AGNT airdrops. Watch 80% of LP fees get burned weekly. No rugs, just vibes. 🚀
+                    </p>
+                    
+                    <div class="hero-ctas">
+                        <a href="https://app.uniswap.org/swap?outputCurrency=0xAA2e32FE3648597aFd568484fE4F8AFbb0b33b07&chain=base" class="btn btn-primary" target="_blank">
+                            🦊 Ape In on Uniswap
+                        </a>
+                        <a href="https://dexscreener.com/base/0xAA2e32FE3648597aFd568484fE4F8AFbb0b33b07" class="btn btn-secondary" target="_blank">
+                            📈 Chart
+                        </a>
+                        <a href="https://basescan.org/token/0xAA2e32FE3648597aFd568484fE4F8AFbb0b33b07" class="btn btn-secondary" target="_blank">
+                            🔍 Contract
+                        </a>
+                    </div>
+                    
+                    <div class="hero-badges">
+                        <span class="badge">💎 Supply: 100B</span>
+                        <span class="badge">⚡ AGNT/WETH</span>
+                        <span class="badge">🔵 Base Network</span>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="mascot-wrapper">
+                        <img src="mascot.png" alt="CastAgent Mascot" class="mascot" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works 👇</h2>
+            
+            <div class="cards-grid">
+                <div class="card card-base">
+                    <div class="card-icon">
+                        <svg class="icon icon-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">✅ Fair Launch</h3>
+                    <p class="card-text">Launched via Clanker on Uniswap v4. LP locked forever. No team tokens, no BS.</p>
+                </div>
+                
+                <div class="card card-base">
+                    <div class="card-icon">
+                        <svg class="icon icon-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">🔥 Buyback + Burn</h3>
+                    <p class="card-text">80% of LP creator fees go to weekly buybacks and burns. Deflationary AF.</p>
+                </div>
+                
+                <div class="card card-base">
+                    <div class="card-icon">
+                        <svg class="icon icon-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                            <path d="M4 22h16"></path>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">💰 Meme Airdrops</h3>
+                    <p class="card-text">Top memes on Farcaster get $AGNT rewards. Post with #CastAgent to qualify.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meme Quest -->
+    <section class="section meme-quest">
+        <div class="container">
+            <div class="card card-neon">
+                <h2 class="section-title">Meme Quest 💥</h2>
+                <p class="card-text">Post your best meme with #CastAgent on Farcaster and win $AGNT airdrops! LFG! 🚀</p>
+                
+                <div class="quest-input-group">
+                    <div class="input-copy">
+                        <input 
+                            type="text" 
+                            id="questText" 
+                            value="gm Farcaster — $AGNT live on Base. Post your best meme with #CastAgent 💥" 
+                            readonly
+                        />
+                    </div>
+                </div>
+                
+                <div class="quest-actions">
+                    <button class="btn btn-primary" id="copyCast">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        📋 Copy Cast Text
+                    </button>
+                    <a href="https://warpcast.com" class="btn btn-secondary" target="_blank">
+                        🚀 Post on Warpcast
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buyback + Burn -->
+    <section class="section buyback-section">
+        <div class="container">
+            <h2 class="section-title">🔥 Buyback + Burn Machine</h2>
+            
+            <div class="card card-base">
+                <p class="card-text large">
+                    Every week, 80% of LP creator fees automatically buy $AGNT from the market and send it to the burn address. Supply goes down, value goes up. Simple math. 📉➡️📈
+                </p>
+                
+                <div class="timer-placeholder">
+                    <span class="timer-label">⏰ Next burn in:</span>
+                    <div class="timer-display">
+                        <span class="timer-value">3d 14h 22m</span>
+                    </div>
+                </div>
+                
+                <div class="buyback-links">
+                    <a href="#" class="link-button">📜 Buyback Policy</a>
+                    <a href="#" class="link-button">🔍 Burn Transactions</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meme Wall -->
+    <section class="section meme-wall">
+        <div class="container">
+            <h2 class="section-title">🎨 Meme Hall of Fame</h2>
+            
+            <div class="meme-grid">
+                <div class="meme-card card-neon">
+                    <div class="meme-placeholder">
+                        <span>MEME #1</span>
+                    </div>
+                    <div class="meme-meta">
+                        <span class="meme-author">@castoor</span>
+                        <span class="meme-likes">🔥 420</span>
+                    </div>
+                </div>
+                
+                <div class="meme-card card-neon">
+                    <div class="meme-placeholder">
+                        <span>MEME #2</span>
+                    </div>
+                    <div class="meme-meta">
+                        <span class="meme-author">@memegod</span>
+                        <span class="meme-likes">🔥 369</span>
+                    </div>
+                </div>
+                
+                <div class="meme-card card-neon">
+                    <div class="meme-placeholder">
+                        <span>MEME #3</span>
+                    </div>
+                    <div class="meme-meta">
+                        <span class="meme-author">@based</span>
+                        <span class="meme-likes">🔥 333</span>
+                    </div>
+                </div>
+                
+                <div class="meme-card card-neon">
+                    <div class="meme-placeholder">
+                        <span>MEME #4</span>
+                    </div>
+                    <div class="meme-meta">
+                        <span class="meme-author">@degen</span>
+                        <span class="meme-likes">🔥 299</span>
+                    </div>
+                </div>
+                
+                <div class="meme-card card-neon">
+                    <div class="meme-placeholder">
+                        <span>MEME #5</span>
+                    </div>
+                    <div class="meme-meta">
+                        <span class="meme-author">@vibes</span>
+                        <span class="meme-likes">🔥 256</span>
+                    </div>
+                </div>
+                
+                <div class="meme-card card-neon">
+                    <div class="meme-placeholder">
+                        <span>MEME #6</span>
+                    </div>
+                    <div class="meme-meta">
+                        <span class="meme-author">@hodler</span>
+                        <span class="meme-likes">🔥 222</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ + Links -->
+    <section class="section faq-section">
+        <div class="container">
+            <div class="faq-grid">
+                <div class="faq-column">
+                    <h2 class="section-title">❓ FAQ</h2>
+                    
+                    <div class="faq-item">
+                        <h3 class="faq-question">Where to buy $AGNT?</h3>
+                        <p class="faq-answer">Uniswap v4 on Base network. Pair: AGNT/WETH. Just click "Ape In" above.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3 class="faq-question">What's the point?</h3>
+                        <p class="faq-answer">Meme, earn, burn. Post memes → get airdrops. Weekly burns → supply goes down. Pure memeconomics.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3 class="faq-question">Is it safe?</h3>
+                        <p class="faq-answer">LP locked forever. All buyback/burn txs are public on BaseScan. DYOR as always.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3 class="faq-question">Financial advice?</h3>
+                        <p class="faq-answer">Nope. This is an experimental meme coin. Only invest what you can afford to lose. NFA.</p>
+                    </div>
+                </div>
+                
+                <div class="links-column">
+                    <h2 class="section-title">🔗 Links</h2>
+                    
+                    <div class="links-list">
+                        <a href="https://app.uniswap.org/swap?outputCurrency=0xAA2e32FE3648597aFd568484fE4F8AFbb0b33b07&chain=base" class="link-item" target="_blank">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                            Uniswap
+                        </a>
+                        
+                        <a href="https://dexscreener.com/base/0xAA2e32FE3648597aFd568484fE4F8AFbb0b33b07" class="link-item" target="_blank">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                            DexScreener
+                        </a>
+                        
+                        <a href="https://basescan.org/token/0xAA2e32FE3648597aFd568484fE4F8AFbb0b33b07" class="link-item" target="_blank">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                            BaseScan
+                        </a>
+                        
+                        <a href="https://warpcast.com" class="link-item" target="_blank">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="9" y1="9" x2="15" y2="15"></line>
+                                <line x1="15" y1="9" x2="9" y2="15"></line>
+                            </svg>
+                            Farcaster Frame
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="disclaimer">
+                ⚠️ CastAgent ($AGNT) is an experimental meme token. This is not financial advice. Crypto is volatile AF. Only invest what you can afford to lose. DYOR. 🦊
+            </p>
+            
+            <div class="social-links">
+                <a href="https://twitter.com" class="social-link" aria-label="Twitter" target="_blank">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path>
+                    </svg>
+                </a>
+                <a href="https://warpcast.com" class="social-link" aria-label="Farcaster" target="_blank">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    </svg>
+                </a>
+                <a href="https://t.me" class="social-link" aria-label="Telegram" target="_blank">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21 5L2 12.5l7 1.5L19 7l-9 8v5l3.5-3.5L18 18z"></path>
+                    </svg>
+                </a>
+            </div>
+            
+            <p class="copyright">© 2024 CastAgent. Built on Base.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
