@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "week_id": "2025-11-W1",
+  "root": "0xROOT_PLACEHOLDER_1234567890abcdef1234567890abcdef1234567890abcdef1234567890ab",
+  "claims_url": "/data/merkle/2025-11-W1/claims.json",
+  "winners_url": "/data/merkle/2025-11-W1/winners.json",
+  "snapshot_utc": "2025-11-09T20:00:00Z",
+  "claim_window": {
+    "start_utc": "2025-11-10T12:00:00Z",
+    "end_utc": "2025-11-17T12:00:00Z"
+  }
+}

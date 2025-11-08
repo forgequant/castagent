@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "token": {
+    "name": "CastAgent",
+    "symbol": "AGNT",
+    "address": "0xAA2e32FE3648597aFd568484fE4F8AFbb0b33b07",
+    "decimals": 18,
+    "network": "base"
+  },
+  "supply": {
+    "total": "100000000000000000000000000000",
+    "lp_locked_percent": 70,
+    "vault_percent": 30,
+    "vault_lock_days": 31
+  },
+  "revenue_split": {
+    "burn": 70,
+    "airdrops": 20,
+    "ops": 10
+  },
+  "addresses": {
+    "burn": "0x000000000000000000000000000000000000dEaD",
+    "safe": "0xSAFE_PLACEHOLDER"
+  },
+  "links": {
+    "uniswap": "https://app.uniswap.org/explore/tokens/base/0xAA2e32FE3648597aFd568484fE4F8AFbb0b33b07",
+    "basescan": "https://basescan.org/token/0xAA2e32FE3648597aFd568484fE4F8AFbb0b33b07",
+    "dexscreener": "https://dexscreener.com/base/0xAA2e32FE3648597aFd568484fE4F8AFbb0b33b07"
+  },
+  "notes_en": "LP locked forever; 80% of LP fees go to buyback & burn and airdrops."
+}

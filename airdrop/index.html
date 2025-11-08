@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airdrop - CastAgent ($AGNT)</title>
+    <meta name="description" content="Claim your $AGNT airdrop rewards for meme contributions">
+    <link rel="icon" type="image/png" href="../image.png">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .info-card {
+            padding: 1.5rem;
+            background: rgba(0, 213, 255, 0.05);
+            border: 1px solid rgba(0, 213, 255, 0.2);
+            border-radius: 12px;
+        }
+        .info-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--cyan);
+            word-break: break-all;
+        }
+        .merkle-box {
+            padding: 1.5rem;
+            background: rgba(122, 0, 255, 0.1);
+            border: 1px solid var(--violet);
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+        .merkle-root {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        .check-box {
+            padding: 2rem;
+            background: rgba(0, 213, 255, 0.05);
+            border: 1px solid rgba(0, 213, 255, 0.2);
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+        .check-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 213, 255, 0.3);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            margin: 1rem 0;
+        }
+        .check-input:focus {
+            outline: none;
+            border-color: var(--cyan);
+            box-shadow: 0 0 20px rgba(0, 213, 255, 0.3);
+        }
+        .check-result {
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+        .check-result.visible {
+            display: block;
+        }
+        .check-result.eligible {
+            background: rgba(0, 255, 128, 0.1);
+            border: 1px solid rgba(0, 255, 128, 0.3);
+            color: #00ff80;
+        }
+        .check-result.not-eligible {
+            background: rgba(255, 0, 128, 0.1);
+            border: 1px solid var(--pink);
+            color: var(--pink);
+        }
+        .winners-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .winner-card {
+            display: grid;
+            grid-template-columns: 50px 1fr auto;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(0, 213, 255, 0.05);
+            border: 1px solid rgba(0, 213, 255, 0.2);
+            border-radius: 8px;
+            align-items: center;
+        }
+        .winner-rank {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cyan);
+            text-align: center;
+        }
+        .winner-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .winner-address {
+            font-family: monospace;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+        .winner-username {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        .winner-amount {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--violet);
+            text-align: right;
+        }
+        .copy-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--cyan);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .copy-btn:hover {
+            background: var(--violet);
+            transform: translateY(-2px);
+        }
+        .copy-btn.copied {
+            background: var(--pink);
+        }
+
+        .nav-breadcrumb {
+            padding: 1rem 0;
+            color: var(--text-secondary);
+        }
+        .nav-breadcrumb a {
+            color: var(--cyan);
+            text-decoration: none;
+        }
+        .nav-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="../index.html">
+                        <img src="../image.png" alt="CastAgent Logo" class="logo-icon" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+
+    <section class="section" style="padding-top: 100px;">
+        <div class="container">
+            <div class="nav-breadcrumb">
+                <a href="../index.html" id="nav-home">Home</a> / <span id="nav-current">Airdrop</span>
+            </div>
+            
+            <h1 class="section-title" id="page-title">Airdrop - Current Week</h1>
+            <p class="hero-lead" id="page-subtitle" style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">Claim your $AGNT rewards</p>
+
+            <div id="content-root"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="disclaimer">
+                ⚠️ CastAgent ($AGNT) is an experimental meme token. This is not financial advice. DYOR. 🦊
+            </p>
+            <p class="copyright">© 2024 CastAgent. Built on Base. · 
+                <a href="../index.html" style="color: var(--cyan);">Home</a> · 
+                <a href="../tokenomics/index.html" style="color: var(--cyan);">Tokenomics</a> · 
+                <a href="../reports/index.html" style="color: var(--cyan);">Reports</a> · 
+                <a href="../airdrop/index.html" style="color: var(--cyan);">Airdrop</a>
+            </p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { loadCurrentMerkle, loadMerkleClaims, loadMerkleWinners, loadI18n } from '../js/data.js';
+        import { el, fmt, copy, skeleton, errorBanner, emptyState, setLang, getLang, setTranslations, t, initLang } from '../js/ui.js';
+
+        const root = document.getElementById('content-root');
+        let merkleData = null;
+        let claimsData = null;
+        let winnersData = null;
+
+
+
+        function renderContent() {
+            root.innerHTML = '';
+
+            root.append(
+                el('div', { class: 'info-grid' },
+                    el('div', { class: 'info-card' },
+                        el('div', { class: 'info-label', text: t('airdrop.current_week') }),
+                        el('div', { class: 'info-value', text: merkleData.week_id })
+                    ),
+                    el('div', { class: 'info-card' },
+                        el('div', { class: 'info-label', text: t('airdrop.snapshot') }),
+                        el('div', { class: 'info-value', text: fmt.datetime(merkleData.snapshot_utc) })
+                    ),
+                    el('div', { class: 'info-card' },
+                        el('div', { class: 'info-label', text: t('airdrop.claim_window') }),
+                        el('div', { class: 'info-value' },
+                            `${fmt.date(merkleData.claim_window.start_utc)} - ${fmt.date(merkleData.claim_window.end_utc)}`
+                        )
+                    )
+                ),
+
+                el('div', { class: 'merkle-box' },
+                    el('h2', { style: 'margin-bottom: 1rem; color: var(--violet);', text: t('airdrop.merkle_root') }),
+                    el('div', { class: 'merkle-root', text: merkleData.root }),
+                    createCopyButton(merkleData.root, t('btn.copy'))
+                ),
+
+                el('div', { class: 'card card-neon' },
+                    el('h2', { style: 'margin-bottom: 1rem;', text: t('airdrop.check_eligibility') }),
+                    el('p', { style: 'color: var(--text-secondary); margin-bottom: 1rem;', text: t('airdrop.enter_address') }),
+                    createCheckBox()
+                ),
+
+                el('div', { class: 'card card-base' },
+                    el('h2', { style: 'margin-bottom: 1rem;', text: t('airdrop.how_to_claim') }),
+                    el('p', { style: 'color: var(--text-secondary); line-height: 1.8;' },
+                        'Visit the claim frame on Farcaster or interact with the smart contract directly. You will need your Merkle proof from the claims.json file.'
+                    ),
+                    el('div', { style: 'margin-top: 1.5rem;' },
+                        el('a', {
+                            href: merkleData.claims_url,
+                            download: `claims-${merkleData.week_id}.json`,
+                            class: 'btn btn-primary',
+                            text: `📥 ${t('airdrop.download_claims')}`
+                        })
+                    )
+                ),
+
+                el('div', { class: 'card card-neon' },
+                    el('h2', { style: 'margin-bottom: 1rem;', text: t('airdrop.top_winners') }),
+                    createWinnersGrid()
+                )
+            );
+        }
+
+        function createCopyButton(text, label) {
+            const btn = el('button', { class: 'copy-btn' });
+            btn.textContent = label;
+            btn.onclick = async () => {
+                const success = await copy(text);
+                if (success) {
+                    btn.textContent = t('btn.copied');
+                    btn.classList.add('copied');
+                    setTimeout(() => {
+                        btn.textContent = label;
+                        btn.classList.remove('copied');
+                    }, 2000);
+                }
+            };
+            return btn;
+        }
+
+        function createCheckBox() {
+            const input = el('input', {
+                type: 'text',
+                class: 'check-input',
+                placeholder: '0x...'
+            });
+
+            const result = el('div', { class: 'check-result' });
+
+            const checkBtn = el('button', {
+                class: 'btn btn-primary',
+                text: t('airdrop.check'),
+                style: 'width: 100%; margin-top: 1rem;'
+            });
+
+            checkBtn.onclick = () => {
+                const address = input.value.trim().toLowerCase();
+                if (!address.startsWith('0x') || address.length !== 42) {
+                    result.className = 'check-result visible not-eligible';
+                    result.textContent = 'Invalid address format';
+                    return;
+                }
+
+                const claim = claimsData.claims.find(c => c.address.toLowerCase() === address);
+                
+                if (claim) {
+                    const amountTokens = Number(claim.amount) / Math.pow(10, claimsData.token_decimals);
+                    result.className = 'check-result visible eligible';
+                    result.textContent = `${t('airdrop.eligible')} ${fmt.agnt(amountTokens)} $AGNT`;
+                } else {
+                    result.className = 'check-result visible not-eligible';
+                    result.textContent = t('airdrop.not_eligible');
+                }
+            };
+
+            return el('div', {}, input, checkBtn, result);
+        }
+
+        function createWinnersGrid() {
+            const grid = el('div', { class: 'winners-grid' });
+            
+            const top10 = winnersData.winners.slice(0, 10);
+            
+            top10.forEach(winner => {
+                const card = el('div', { class: 'winner-card' },
+                    el('div', { class: 'winner-rank', text: `#${winner.rank}` }),
+                    el('div', { class: 'winner-info' },
+                        el('div', { class: 'winner-address', text: fmt.shortAddress(winner.address) }),
+                        winner.username ? el('div', { class: 'winner-username', text: winner.username }) : null
+                    ),
+                    el('div', { class: 'winner-amount', text: fmt.agnt(winner.amount) })
+                );
+                grid.append(card);
+            });
+
+            return grid;
+        }
+
+        async function init() {
+            const lang = initLang();
+            
+            try {
+                const translations = await loadI18n(lang);
+                setTranslations(translations);
+                setLang(lang);
+                
+                // Show skeleton loaders
+                root.innerHTML = '';
+                root.append(
+                    el('div', { class: 'info-grid' },
+                        skeleton('80px'),
+                        skeleton('80px'),
+                        skeleton('80px')
+                    ),
+                    el('div', { class: 'merkle-box', style: 'margin-top: 2rem;' },
+                        skeleton('40px'),
+                        skeleton('60px')
+                    ),
+                    el('div', { class: 'card card-neon', style: 'margin-top: 2rem;' },
+                        skeleton('40px'),
+                        skeleton('100px')
+                    ),
+                    el('div', { class: 'card card-neon', style: 'margin-top: 2rem;' },
+                        skeleton('40px'),
+                        skeleton('200px')
+                    )
+                );
+                
+                merkleData = await loadCurrentMerkle();
+                
+                if (!merkleData) {
+                    root.innerHTML = '';
+                    root.append(emptyState(t('state.empty')));
+                    return;
+                }
+                
+                [claimsData, winnersData] = await Promise.all([
+                    loadMerkleClaims(merkleData.week_id),
+                    loadMerkleWinners(merkleData.week_id)
+                ]);
+                
+                if (!claimsData || !winnersData) {
+                    root.innerHTML = '';
+                    root.append(emptyState(t('state.empty')));
+                    return;
+                }
+                
+                renderContent();
+            } catch (e) {
+                console.error('Load error:', e);
+                root.innerHTML = '';
+                root.append(errorBanner(t('state.error')));
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

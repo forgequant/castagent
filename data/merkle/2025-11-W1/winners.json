@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "week_id": "2025-11-W1",
+  "winners": [
+    {"rank": 1, "address": "0xabc1234567890abcdef1234567890abcdef12345", "amount": "1500000", "score": 128, "username": "@memegod"},
+    {"rank": 2, "address": "0xdef1234567890abcdef1234567890abcdef12345", "amount": "1000000", "score": 96, "username": "@castoor"},
+    {"rank": 3, "address": "0x1231234567890abcdef1234567890abcdef12345", "amount": "750000", "score": 84, "username": "@based"},
+    {"rank": 4, "address": "0x4561234567890abcdef1234567890abcdef12345", "amount": "500000", "score": 72, "username": "@degen"},
+    {"rank": 5, "address": "0x7891234567890abcdef1234567890abcdef12345", "amount": "400000", "score": 64, "username": "@vibes"},
+    {"rank": 6, "address": "0xaaa1234567890abcdef1234567890abcdef12345", "amount": "350000", "score": 58, "username": "@hodler"},
+    {"rank": 7, "address": "0xbbb1234567890abcdef1234567890abcdef12345", "amount": "300000", "score": 52, "username": "@whale"},
+    {"rank": 8, "address": "0xccc1234567890abcdef1234567890abcdef12345", "amount": "250000", "score": 48, "username": "@builder"},
+    {"rank": 9, "address": "0xddd1234567890abcdef1234567890abcdef12345", "amount": "200000", "score": 42, "username": "@anon"},
+    {"rank": 10, "address": "0xeee1234567890abcdef1234567890abcdef12345", "amount": "150000", "score": 36, "username": "@gm"}
+  ]
+}

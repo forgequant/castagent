@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "weeks": [
+    {
+      "id": "2025-11-W1",
+      "start_utc": "2025-11-03T00:00:00Z",
+      "end_utc": "2025-11-09T23:59:59Z",
+      "claimed_weth": "0.2424",
+      "eth_usd": 3311.33,
+      "buyback_weth": "0.1697",
+      "bought_agnt": "25000000",
+      "burned_agnt": "17500000",
+      "airdrop_agnt": "5000000",
+      "ops_agnt": "2500000",
+      "tx": {
+        "claim": "0xCLAIM_PLACEHOLDER",
+        "swap": "0xSWAP_PLACEHOLDER",
+        "burn": "0xBURN_PLACEHOLDER"
+      },
+      "merkle": {
+        "root": "0xROOT_PLACEHOLDER",
+        "claims_url": "/data/merkle/2025-11-W1/claims.json",
+        "winners_url": "/data/merkle/2025-11-W1/winners.json"
+      }
+    }
+  ]
+}

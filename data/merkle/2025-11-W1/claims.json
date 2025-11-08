@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "token_decimals": 18,
+  "token": "0xAA2e32FE3648597aFd568484fE4F8AFbb0b33b07",
+  "root": "0xROOT_PLACEHOLDER_1234567890abcdef1234567890abcdef1234567890abcdef1234567890ab",
+  "claims": [
+    {
+      "address": "0xabc1234567890abcdef1234567890abcdef12345",
+      "amount": "1500000000000000000000000",
+      "proof": ["0xproof1", "0xproof2", "0xproof3"]
+    },
+    {
+      "address": "0xdef1234567890abcdef1234567890abcdef12345",
+      "amount": "1000000000000000000000000",
+      "proof": ["0xproof4", "0xproof5", "0xproof6"]
+    },
+    {
+      "address": "0x1231234567890abcdef1234567890abcdef12345",
+      "amount": "750000000000000000000000",
+      "proof": ["0xproof7", "0xproof8", "0xproof9"]
+    }
+  ]
+}

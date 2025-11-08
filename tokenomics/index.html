@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokenomics - CastAgent ($AGNT)</title>
+    <meta name="description" content="$AGNT tokenomics: 100B supply, 0% tax, LP locked forever, weekly buyback & burn">
+    <link rel="icon" type="image/png" href="../image.png">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .progress-bar {
+            width: 100%;
+            height: 40px;
+            background: rgba(0, 213, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(0, 213, 255, 0.3);
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--cyan), var(--violet));
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card {
+            padding: 1.5rem;
+            background: rgba(0, 213, 255, 0.05);
+            border: 1px solid rgba(0, 213, 255, 0.2);
+            border-radius: 12px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--cyan);
+            margin: 0.5rem 0;
+        }
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .address-box {
+            padding: 1rem;
+            background: rgba(0, 213, 255, 0.1);
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.5rem 0;
+        }
+        .copy-btn {
+            padding: 0.5rem 1rem;
+            background: var(--cyan);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .copy-btn:hover {
+            background: var(--violet);
+            transform: translateY(-2px);
+        }
+        .copy-btn.copied {
+            background: var(--pink);
+        }
+
+        .nav-breadcrumb {
+            padding: 1rem 0;
+            color: var(--text-secondary);
+        }
+        .nav-breadcrumb a {
+            color: var(--cyan);
+            text-decoration: none;
+        }
+        .nav-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="../index.html">
+                        <img src="../image.png" alt="CastAgent Logo" class="logo-icon" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+
+    <section class="section" style="padding-top: 100px;">
+        <div class="container">
+            <div class="nav-breadcrumb">
+                <a href="../index.html" id="nav-home">Home</a> / <span id="nav-current">Tokenomics</span>
+            </div>
+            
+            <h1 class="section-title" id="page-title">Tokenomics - $AGNT</h1>
+            <p class="hero-lead" id="page-subtitle" style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">Transparent economics with weekly buyback & burn</p>
+
+            <div id="content-root"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="disclaimer">
+                ⚠️ CastAgent ($AGNT) is an experimental meme token. This is not financial advice. DYOR. 🦊
+            </p>
+            <p class="copyright">© 2024 CastAgent. Built on Base. · 
+                <a href="../index.html" style="color: var(--cyan);">Home</a> · 
+                <a href="../tokenomics/index.html" style="color: var(--cyan);">Tokenomics</a> · 
+                <a href="../reports/index.html" style="color: var(--cyan);">Reports</a> · 
+                <a href="../airdrop/index.html" style="color: var(--cyan);">Airdrop</a>
+            </p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { loadTokenomics, loadReportsIndex, loadI18n } from '../js/data.js';
+        import { el, fmt, copy, skeleton, errorBanner, setLang, getLang, setTranslations, t, initLang } from '../js/ui.js';
+
+        const root = document.getElementById('content-root');
+        let tokenomicsData = null;
+        let reportsData = null;
+
+
+
+        function renderContent() {
+            root.innerHTML = '';
+            
+            const supply = tokenomicsData.supply;
+            const token = tokenomicsData.token;
+            const split = tokenomicsData.revenue_split;
+            const addresses = tokenomicsData.addresses;
+            const links = tokenomicsData.links;
+
+            const totalBurned = reportsData.weeks.reduce((sum, w) => sum + Number(w.burned_agnt || 0), 0);
+            const totalSupply = 100000000000;
+            const burnedPercent = (totalBurned / totalSupply * 100).toFixed(4);
+
+            root.append(
+                // TL;DR Section
+                el('div', { class: 'card card-neon', style: 'max-width: 1000px; margin: 0 auto;' },
+                    el('h2', { class: 'section-title', text: '📌 TL;DR' }),
+                    el('div', { style: 'text-align: left; line-height: 1.8;' },
+                        el('p', { class: 'card-text', html: '<strong>📊 Supply:</strong> 100,000,000,000 $AGNT (100B), fixed forever.' }),
+                        el('p', { class: 'card-text', html: '<strong>🔵 Network:</strong> Base. <strong>0% trading tax</strong> (no buy/sell fees).' }),
+                        el('p', { class: 'card-text', html: '<strong>🔒 Liquidity:</strong> Uniswap v4 pool <strong>locked forever</strong> (LP-NFT in Clanker locker).' }),
+                        el('p', { class: 'card-text', html: '<strong>💎 Vault:</strong> 30% supply in Creator Vault, <strong>31-day lock</strong>.' }),
+                        el('p', { class: 'card-text', html: '<strong>💰 Revenue:</strong> <strong>80%</strong> of trading fees (creator rewards, in WETH).' }),
+                        el('p', { class: 'card-text', html: '<strong>🔥 Weekly:</strong> Fees → <strong>buyback & burn</strong> + <strong>airdrops</strong> to meme creators.' })
+                    )
+                ),
+
+                // Supply Distribution
+                el('div', { style: 'margin-top: 3rem;' },
+                    el('h2', { class: 'section-title', text: '📊 Supply Distribution' })
+                ),
+                el('div', { class: 'cards-grid', style: 'grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;' },
+                    el('div', { class: 'card card-base' },
+                        el('h3', { style: 'color: var(--cyan); font-size: 2.5rem; margin-bottom: 0.5rem; text-align: center;', text: '70%' }),
+                        el('h4', { class: 'card-title', style: 'text-align: center;', text: '🌊 Liquidity Pool' }),
+                        el('p', { class: 'card-text', html: 'AGNT/WETH pair on Uniswap v4. LP-NFT <strong>locked forever</strong> in Clanker locker. No rug possible.' })
+                    ),
+                    el('div', { class: 'card card-base' },
+                        el('h3', { style: 'color: var(--violet); font-size: 2.5rem; margin-bottom: 0.5rem; text-align: center;', text: '30%' }),
+                        el('h4', { class: 'card-title', style: 'text-align: center;', text: '🔐 Creator Vault' }),
+                        el('p', { class: 'card-text', html: '<strong>31-day lock</strong>. After unlock → transfer to Safe (multisig) and distribute per public policy.' })
+                    )
+                ),
+
+                // Vault Allocation
+                el('div', { class: 'card card-neon', style: 'margin-top: 3rem; max-width: 900px; margin-left: auto; margin-right: auto;' },
+                    el('h3', { class: 'section-title', style: 'font-size: 1.5rem; margin-bottom: 1.5rem;', text: '🗂️ Vault Allocation Plan (after unlock)' }),
+                    el('div', { style: 'display: grid; gap: 1rem;' },
+                        el('div', { style: 'display: flex; justify-content: space-between; padding: 1rem; background: rgba(0, 213, 255, 0.05); border-radius: 8px; border-left: 4px solid var(--cyan);' },
+                            el('span', { html: '<strong>💰 Community & Airdrops</strong>' }),
+                            el('span', { style: 'color: var(--cyan); font-weight: 700;', text: '60%' })
+                        ),
+                        el('div', { style: 'display: flex; justify-content: space-between; padding: 1rem; background: rgba(122, 0, 255, 0.05); border-radius: 8px; border-left: 4px solid var(--violet);' },
+                            el('span', { html: '<strong>🤝 Ecosystem & Partnerships</strong>' }),
+                            el('span', { style: 'color: var(--violet); font-weight: 700;', text: '26.7%' })
+                        ),
+                        el('div', { style: 'display: flex; justify-content: space-between; padding: 1rem; background: rgba(255, 0, 128, 0.05); border-radius: 8px; border-left: 4px solid var(--pink);' },
+                            el('span', { html: '<strong>⚙️ Ops/Team (12mo vesting)</strong>' }),
+                            el('span', { style: 'color: var(--pink); font-weight: 700;', text: '13.3%' })
+                        )
+                    )
+                ),
+
+                // Burn Progress (Dynamic)
+                el('div', { class: 'card card-base', style: 'margin-top: 3rem; max-width: 900px; margin-left: auto; margin-right: auto;' },
+                    el('h3', { style: 'margin-bottom: 1rem; color: var(--pink);', text: '🔥 Total Burned Progress' }),
+                    el('div', { class: 'progress-bar' },
+                        el('div', { 
+                            class: 'progress-fill', 
+                            style: `width: ${burnedPercent}%`,
+                            text: `${burnedPercent}% (${fmt.agnt(totalBurned)} burned)`
+                        })
+                    ),
+                    el('p', { class: 'card-text', style: 'margin-top: 1rem; text-align: center;', text: `${fmt.num(totalBurned)} $AGNT tokens burned from ${fmt.num(totalSupply)} total supply` })
+                ),
+
+                // Weekly Flow
+                el('div', { style: 'margin-top: 3rem;' },
+                    el('h2', { class: 'section-title', text: '🔥 Weekly Buyback & Burn Flow' })
+                ),
+                el('div', { class: 'card card-base', style: 'max-width: 900px; margin: 2rem auto;' },
+                    el('p', { class: 'card-text large', style: 'margin-bottom: 2rem;', html: 'Every week, we claim <strong>80% of LP trading fees</strong> (creator rewards in WETH) and split them into buyback+burn, airdrops, and ops.' }),
+                    el('div', { style: 'display: grid; gap: 1.5rem;' },
+                        el('div', { class: 'card card-neon', style: 'padding: 1.5rem;' },
+                            el('h3', { style: 'font-size: 1.25rem; color: var(--cyan); margin-bottom: 0.5rem;', text: '1️⃣ Trading Fees' }),
+                            el('p', { class: 'card-text', html: 'Uniswap v4 pool collects fees from all trades. Creator gets <strong>80% as rewards</strong> (in WETH).' })
+                        ),
+                        el('div', { class: 'card card-neon', style: 'padding: 1.5rem;' },
+                            el('h3', { style: 'font-size: 1.25rem; color: var(--violet); margin-bottom: 0.5rem;', text: '2️⃣ Weekly Claim' }),
+                            el('p', { class: 'card-text', text: 'We claim accumulated WETH and split it:' }),
+                            el('ul', { style: 'list-style: none; padding: 0; margin-top: 1rem; line-height: 2;' },
+                                el('li', { html: '🔥 <strong>70%</strong> → Buyback $AGNT and <strong>burn</strong> to <code style="font-size: 0.85rem;">0x...dEaD</code>' }),
+                                el('li', { html: '💰 <strong>20%</strong> → Buy $AGNT and <strong>airdrop</strong> to top meme creators' }),
+                                el('li', { html: '⚙️ <strong>10%</strong> → Operations/gas/reserves' })
+                            )
+                        ),
+                        el('div', { class: 'card card-neon', style: 'padding: 1.5rem;' },
+                            el('h3', { style: 'font-size: 1.25rem; color: var(--pink); margin-bottom: 0.5rem;', text: '3️⃣ Transparency' }),
+                            el('p', { class: 'card-text', text: 'All transactions are public on BaseScan. Weekly reports include: WETH claimed, $AGNT bought, burn tx hashes, and airdrop recipients.' })
+                        )
+                    )
+                ),
+
+                // Key Addresses
+                el('div', { style: 'margin-top: 3rem;' },
+                    el('h2', { class: 'section-title', text: '🔗 Key Addresses' })
+                ),
+                el('div', { class: 'card card-base', style: 'max-width: 800px; margin: 2rem auto 0;' },
+                    el('div', { style: 'display: grid; gap: 1.5rem;' },
+                        el('div', {},
+                            el('h4', { style: 'color: var(--cyan); margin-bottom: 0.5rem;', text: '💎 $AGNT Contract' }),
+                            el('code', { class: 'contract-address', style: 'display: block; padding: 1rem; background: rgba(0, 213, 255, 0.1); border-radius: 8px; word-break: break-all; font-size: 0.9rem;', text: token.address }),
+                            el('a', { href: `https://basescan.org/token/${token.address}`, target: '_blank', class: 'btn btn-secondary', style: 'margin-top: 0.5rem; display: inline-block;', text: 'View on BaseScan' })
+                        ),
+                        el('div', {},
+                            el('h4', { style: 'color: var(--pink); margin-bottom: 0.5rem;', text: '🔥 Burn Address' }),
+                            el('code', { class: 'contract-address', style: 'display: block; padding: 1rem; background: rgba(255, 0, 128, 0.1); border-radius: 8px; word-break: break-all; font-size: 0.9rem;', text: addresses.burn })
+                        ),
+                        el('div', {},
+                            el('h4', { style: 'color: var(--violet); margin-bottom: 0.5rem;', text: '🔐 Safe (after vault unlock)' }),
+                            el('code', { class: 'contract-address', style: 'display: block; padding: 1rem; background: rgba(122, 0, 255, 0.1); border-radius: 8px; word-break: break-all; font-size: 0.9rem;', text: addresses.safe })
+                        )
+                    )
+                ),
+
+                // Transparency Section
+                el('div', { class: 'card card-neon', style: 'max-width: 900px; margin: 3rem auto 0; text-align: center;' },
+                    el('h2', { class: 'section-title', text: '🔍 Transparency First' }),
+                    el('p', { class: 'card-text large', style: 'margin-bottom: 2rem;', text: 'All transactions are on-chain and public. Weekly reports include WETH claimed, $AGNT bought/burned, tx hashes, and airdrop recipients.' }),
+                    el('div', { style: 'display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;' },
+                        el('a', { href: links.basescan, target: '_blank', class: 'btn btn-primary', text: '📊 View on BaseScan' }),
+                        el('a', { href: links.dexscreener, target: '_blank', class: 'btn btn-secondary', text: '📈 Live Chart' }),
+                        el('a', { href: '../reports/index.html', class: 'btn btn-secondary', text: '📋 Weekly Reports' })
+                    )
+                )
+            );
+        }
+
+        async function init() {
+            const lang = initLang();
+            
+            try {
+                const translations = await loadI18n(lang);
+                setTranslations(translations);
+                setLang(lang);
+                
+                // Show skeleton loaders
+                root.innerHTML = '';
+                root.append(
+                    el('div', { class: 'card card-neon' },
+                        skeleton('40px'),
+                        el('div', { style: 'margin-top: 1rem;' }, skeleton('200px'))
+                    ),
+                    el('div', { class: 'card card-base', style: 'margin-top: 2rem;' },
+                        skeleton('40px'),
+                        skeleton('150px')
+                    ),
+                    el('div', { class: 'card card-base', style: 'margin-top: 2rem;' },
+                        skeleton('40px'),
+                        skeleton('100px'),
+                        skeleton('100px')
+                    )
+                );
+                
+                [tokenomicsData, reportsData] = await Promise.all([
+                    loadTokenomics(),
+                    loadReportsIndex()
+                ]);
+                
+                if (!tokenomicsData || !reportsData) {
+                    root.innerHTML = '';
+                    root.append(emptyState(t('state.empty')));
+                    return;
+                }
+                
+                renderContent();
+            } catch (e) {
+                console.error('Load error:', e);
+                root.innerHTML = '';
+                root.append(errorBanner(t('state.error')));
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

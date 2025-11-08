@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "week_id": "2025-11-W1",
+  "summary": {
+    "start_utc": "2025-11-03T00:00:00Z",
+    "end_utc": "2025-11-09T23:59:59Z",
+    "volume_usd": 100000,
+    "fee_rate": 0.01,
+    "claimed_weth": "0.2424",
+    "eth_usd": 3311.33,
+    "buyback_weth": "0.1697",
+    "bought_agnt": "25000000",
+    "burned_agnt": "17500000",
+    "airdrop_agnt": "5000000",
+    "ops_agnt": "2500000"
+  },
+  "winners": [
+    {"rank": 1, "address": "0xabc1234567890abcdef1234567890abcdef12345", "amount": "1500000", "score": 128},
+    {"rank": 2, "address": "0xdef1234567890abcdef1234567890abcdef12345", "amount": "1000000", "score": 96},
+    {"rank": 3, "address": "0x1231234567890abcdef1234567890abcdef12345", "amount": "750000", "score": 84},
+    {"rank": 4, "address": "0x4561234567890abcdef1234567890abcdef12345", "amount": "500000", "score": 72},
+    {"rank": 5, "address": "0x7891234567890abcdef1234567890abcdef12345", "amount": "400000", "score": 64}
+  ],
+  "tx_links": {
+    "claim": "https://basescan.org/tx/0xCLAIM_PLACEHOLDER",
+    "swap": "https://basescan.org/tx/0xSWAP_PLACEHOLDER",
+    "burn": "https://basescan.org/tx/0xBURN_PLACEHOLDER"
+  }
+}

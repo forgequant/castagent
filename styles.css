@@ -822,8 +822,17 @@ code {
     50% { box-shadow: 0 0 40px rgba(0, 213, 255, 0.8); }
 }
 
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
 .pulse-glow {
     animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.skeleton {
+    animation: shimmer 1.5s infinite;
 }
 
 /* === ACCESSIBILITY === */
